@@ -1,0 +1,47 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Guia AI and Machine Learning for Coders</title><style>
+@page{size:A4;margin:16mm 15mm 18mm 15mm}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Segoe UI",Calibri,Arial,sans-serif;color:#1f2933;font-size:11pt;line-height:1.55;margin:0}
+.pg{break-after:page}.capa{height:250mm;display:flex;flex-direction:column;justify-content:center;
+background:linear-gradient(160deg,#2f2a6b,#2f7d6d);color:#fff;border-radius:10px;padding:0 16mm}
+.capa .tag{letter-spacing:.2em;text-transform:uppercase;font-size:10pt;opacity:.85}
+.capa h1{font-size:30pt;margin:4mm 0 2mm;line-height:1.15}.capa h2{font-weight:400;font-size:15pt;color:#fff;border:0;margin:0 0 10mm}
+.capa .lema{font-size:13pt;border-left:4px solid #9fe0c9;padding-left:5mm;max-width:145mm}
+h2{color:#2f2a6b;font-size:18pt;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2px solid #e6eef6}
+h3{color:#2f2a6b;font-size:13pt;margin:6mm 0 2mm}code{font-family:Consolas,monospace;font-size:9.3pt;background:#f2f5f8;padding:0 4px;border-radius:3px}
+kbd{border:1px solid #c9d2db;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:9.5pt}
+.passo{display:flex;gap:4mm;margin:0 0 3.5mm;break-inside:avoid}.n{flex:0 0 9mm;height:9mm;border-radius:50%;background:#2f2a6b;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.box{border-radius:7px;padding:3mm 5mm;margin:3mm 0;break-inside:avoid}.dica{background:#e8f5ee;border-left:4px solid #2e7d5b}.aviso{background:#fff5df;border-left:4px solid #a86b00}
+table{border-collapse:collapse;width:100%;font-size:9.8pt;margin:2mm 0}th{background:#2f2a6b;color:#fff;text-align:left;padding:2mm}
+td{padding:1.6mm 2mm;border-bottom:1px solid #e3e8ee;vertical-align:top}tr:nth-child(even) td{background:#f7f9fb}.p{color:#5b6b7a;font-size:9pt}
+.linha{display:flex;gap:3mm;margin:2mm 0}.min{flex:0 0 22mm;font-weight:700;color:#2f7d6d}
+</style></head><body>
+<section class="pg capa"><div class="tag">Guia de estudos · trilha prática</div>
+<h1>AI and Machine Learning for Coders</h1><h2>Laurence Moroney (edição em inglês) — praticado com TensorFlow 2 e Keras 3 em CPU, sem download de dados</h2>
+<p class="lema">Menos leitura, mais construção: o laboratório de IA de um app de comida treina redes que leem dígitos, reconhecem formas mesmo deslocadas, aprendem embalagens novas com 40 exemplos, entendem avaliações com negação e "mas", geram receitas, preveem pedidos e vão para um arquivo TFLite quantizado e uma API.</p></section>
+
+<section class="pg"><h2>1. Como a trilha funciona</h2>
+<div class="passo"><div class="n">1</div><div><b>Missão</b>: o topo de cada caderno diz o que você vai construir e por quê.</div></div>
+<div class="passo"><div class="n">2</div><div><b>Leitura essencial (opcional)</b>: só as seções que importam, com a página do PDF em inglês. Leia quando um passo gerar dúvida, não antes.</div></div>
+<div class="passo"><div class="n">3</div><div><b>Passos</b>: uma explicação curta e uma célula vazia. Digite, rode com <kbd>Shift</kbd>+<kbd>Enter</kbd> e veja o resultado.</div></div>
+<div class="passo"><div class="n">4</div><div><b>Módulos do projeto</b>: os passos com <code>%%writefile</code> gravam arquivos em <code>meu_tf/</code>. Os capítulos seguintes importam esses arquivos, então faça na ordem.</div></div>
+<div class="passo"><div class="n">5</div><div><b>Gabarito</b> em <code>resolvidos/</code>, com o mesmo passo pronto. Travou por mais de 10 minutos? Olhe, entenda e digite de novo sem copiar.</div></div>
+<h3>Sem download e sem GPU</h3><p>O livro usa Fashion MNIST, cavalos e humanos, IMDb e outros datasets públicos. Aqui os dados são gerados na hora (formas geométricas, avaliações em português, receitas e uma série de pedidos) e as redes são pequenas, para treinar em CPU em poucos minutos. Android, iOS, navegador e Docker ficam como leitura: o cap. 11 faz o essencial de cada um em Python.</p><div class='box aviso'>Faça os capítulos na ordem: o cap. 4 salva a CNN usada no cap. 11, e os módulos de texto e sentimento crescem entre os caps. 5 e 7.</div>
+<h3>Primeira vez</h3>
+<div class="passo"><div class="n">1</div><div>Abra o VS Code pelo atalho <b>Projetos e Estudos</b> e entre na pasta <code>ai_ml_coders</code>.</div></div>
+<div class="passo"><div class="n">2</div><div>Abra <code>praticar/cap01_…ipynb</code>, clique em <b>Select Kernel</b> e escolha o <b>.venv</b> desta pasta.</div></div>
+<div class="passo"><div class="n">3</div><div>Rode a Preparação. Deve aparecer <i>Pronto. Python 3.12 | seu pacote: meu_tf</i>.</div></div>
+</section>
+
+<section class="pg"><h2>2. Mapa da trilha (49 passos)</h2>
+<table><tr><th>Cap.</th><th>Missão e entrega</th><th>Passos</th><th>Módulos</th></tr><tr><td>1</td><td><b>Introdução ao TensorFlow: o computador aprende a regra</b><br><span class='p'>o módulo <code>meu_tf/base.py</code> (semente, curvas de treino e contagem de parâmetros) e a regra da taxa aprendida de três jeitos.</span></td><td>5</td><td><code>base.py</code></td></tr><tr><td>2</td><td><b>Visão computacional: uma rede densa lê dígitos</b><br><span class='p'>o módulo <code>meu_tf/visao.py</code> (rede densa, callback de meta e matriz de confusão) e um leitor de dígitos com mais de 95% de acerto.</span></td><td>5</td><td><code>visao.py</code></td></tr><tr><td>3</td><td><b>Redes convolucionais: detectar formas em qualquer lugar</b><br><span class='p'>o módulo <code>meu_tf/visao.py</code> ampliado (CNN e deslocamento de imagens) e uma CNN que reconhece formas mesmo deslocadas.</span></td><td>5</td><td><code>visao.py</code></td></tr><tr><td>4</td><td><b>tf.data e transferência de aprendizado</b><br><span class='p'>o módulo <code>meu_tf/pipeline.py</code> (dataset com cache e prefetch) e a comparação do zero × base congelada × ajuste fino com poucos dados.</span></td><td>4</td><td><code>pipeline.py</code></td></tr><tr><td>5</td><td><b>Processamento de linguagem: palavras viram números</b><br><span class='p'>o módulo <code>meu_tf/texto.py</code> (vetorizador, formato da frase e separação treino/teste) e as avaliações prontas como sequências.</span></td><td>4</td><td><code>texto.py</code></td></tr><tr><td>6</td><td><b>Embeddings: o sentimento vira geometria</b><br><span class='p'>o módulo <code>meu_tf/sentimento.py</code> (modelo de média de embeddings, acerto por formato e vizinhos de palavra) e o diagnóstico do que esse modelo não consegue ler.</span></td><td>4</td><td><code>sentimento.py</code></td></tr><tr><td>7</td><td><b>Redes recorrentes: ler em ordem</b><br><span class='p'>a função <code>modelo_recorrente</code> em <code>meu_tf/sentimento.py</code> e a tabela de acerto por formato para média, LSTM e LSTM bidirecional.</span></td><td>4</td><td><code>sentimento.py</code></td></tr><tr><td>8</td><td><b>Gerar texto: prever a próxima palavra</b><br><span class='p'>o módulo <code>meu_tf/gerador.py</code> (pares de n-gramas, amostragem com temperatura e geração) e receitas geradas pela rede.</span></td><td>4</td><td><code>gerador.py</code></td></tr><tr><td>9</td><td><b>Séries temporais: entender antes de prever</b><br><span class='p'>o módulo <code>meu_tf/series.py</code> (separação no tempo, MAE e janelas com tf.data) e a tabela de linhas de base no último ano.</span></td><td>4</td><td><code>series.py</code></td></tr><tr><td>10</td><td><b>Redes para sequências: densa, LSTM e convolução 1D</b><br><span class='p'>a função <code>prever_validacao</code> em <code>meu_tf/series.py</code> e a tabela final de MAE no último ano: linhas de base × densa × LSTM × Conv1D.</span></td><td>5</td><td><code>series.py</code></td></tr><tr><td>11</td><td><b>Usar os modelos: TFLite, serving e IA responsável</b><br><span class='p'>o módulo <code>meu_tf/implantar.py</code> (exportar, converter para TFLite, prever com o interpretador e API) e o relatório de tamanho, acerto e justiça.</span></td><td>5</td><td><code>implantar.py</code></td></tr></table></section>
+
+<section class="pg"><h2>3. Rotina de 60 minutos</h2>
+<div class="linha"><div class="min">0–5 min</div><div>Rode a Preparação e releia o Fechamento da última sessão.</div></div>
+<div class="linha"><div class="min">5–45 min</div><div>Faça 2 a 4 passos. Antes de rodar, escreva numa linha o que você espera que aconteça e compare com o resultado.</div></div>
+<div class="linha"><div class="min">45–55 min</div><div>Mude um parâmetro e veja o efeito no resultado.</div></div>
+<div class="linha"><div class="min">55–60 min</div><div>Preencha o Fechamento e faça commit + Sync no VS Code.</div></div>
+<h3>Para ir além (desafios)</h3>
+<ul><li>No cap. 3, acrescente uma terceira camada convolucional e veja se o acerto no teste deslocado melhora.</li><li>No cap. 7, troque a LSTM por GRU e compare acerto, parâmetros e tempo.</li><li>No cap. 8, treine a geração por caracteres (em vez de palavras) e compare as frases.</li><li>No cap. 10, use janelas de 28 dias e veja se a rede passa a enxergar o pico de dezembro.</li></ul>
+<div class="box dica">Livro: <code>Downloads/Telegram Desktop/AI_and_Machine_Learning_for_Coders_A_Programmers_Guide_to_Artificial.pdf</code>. As páginas indicadas nos cadernos são as do PDF.</div>
+</section>
+</body></html>
